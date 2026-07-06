@@ -249,6 +249,12 @@ import { YT } from "../flags/YT.js";
 import { ZA } from "../flags/ZA.js";
 import { ZM } from "../flags/ZM.js";
 import { ZW } from "../flags/ZW.js";
+import { EU } from "../flags/EU.js";
+import { UN } from "../flags/UN.js";
+import { AC } from "../flags/AC.js";
+import { TA } from "../flags/TA.js";
+import { DG } from "../flags/DG.js";
+import { CP } from "../flags/CP.js";
 
 export const iso2CountryMap: { [key: string]: CountryFlag } = {
   "AD": AD,
@@ -501,4 +507,10 @@ export const iso2CountryMap: { [key: string]: CountryFlag } = {
   "ZA": ZA,
   "ZM": ZM,
   "ZW": ZW,
+  "EU": EU,
+  "UN": UN,
+  "AC": AC,
+  "TA": TA,
+  "DG": DG,
+  "CP": CP,
 };

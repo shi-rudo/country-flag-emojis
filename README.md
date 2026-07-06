@@ -76,6 +76,27 @@ console.log(JP); // 🇯🇵
 console.log(ES); // 🇪🇸
 ```
 
+### Non-country flags (Unicode extras)
+
+In addition to all ISO 3166-1 countries, a few non-country flag emojis defined by
+Unicode are included and can be looked up the same way:
+
+| Export / code | Flag | Name |
+| --- | --- | --- |
+| `EU` | 🇪🇺 | European Union |
+| `UN` | 🇺🇳 | United Nations |
+| `AC` | 🇦🇨 | Ascension Island |
+| `TA` | 🇹🇦 | Tristan da Cunha |
+| `DG` | 🇩🇬 | Diego Garcia |
+| `CP` | 🇨🇵 | Clipperton Island |
+| `ENG` | 🏴󠁧󠁢󠁥󠁮󠁧󠁿 | England |
+| `SCT` | 🏴󠁧󠁢󠁳󠁣󠁴󠁿 | Scotland |
+| `WLS` | 🏴󠁧󠁢󠁷󠁬󠁳󠁿 | Wales |
+
+These have no official ISO alpha-2/alpha-3 pairing, so the field that does not apply
+is left empty. `EU`/`UN`/`AC`/`TA`/`DG`/`CP` resolve via `byCountryCode` using their
+two-letter code; `ENG`/`SCT`/`WLS` resolve using their three-letter code.
+
 ## Error Handling
 
 The `CountryFlag` object methods will throw the following errors:

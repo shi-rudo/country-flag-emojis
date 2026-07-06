@@ -248,3 +248,15 @@ export { YT } from "../flags/YT.js";
 export { ZA } from "../flags/ZA.js";
 export { ZM } from "../flags/ZM.js";
 export { ZW } from "../flags/ZW.js";
+
+// Non-country flag emojis (Unicode RGI extras): supranational bodies,
+// GB subdivisions, and exceptionally-reserved codes.
+export { EU } from "../flags/EU.js";
+export { UN } from "../flags/UN.js";
+export { AC } from "../flags/AC.js";
+export { TA } from "../flags/TA.js";
+export { DG } from "../flags/DG.js";
+export { CP } from "../flags/CP.js";
+export { ENG } from "../flags/ENG.js";
+export { SCT } from "../flags/SCT.js";
+export { WLS } from "../flags/WLS.js";

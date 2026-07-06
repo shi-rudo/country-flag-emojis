@@ -249,6 +249,9 @@ import { YT } from "../flags/YT.js";
 import { ZA } from "../flags/ZA.js";
 import { ZM } from "../flags/ZM.js";
 import { ZW } from "../flags/ZW.js";
+import { ENG } from "../flags/ENG.js";
+import { SCT } from "../flags/SCT.js";
+import { WLS } from "../flags/WLS.js";
 
 export const iso3CountryMap: { [key: string]: CountryFlag } = {
   "AND": AD,
@@ -501,4 +504,7 @@ export const iso3CountryMap: { [key: string]: CountryFlag } = {
   "ZAF": ZA,
   "ZMB": ZM,
   "ZWE": ZW,
+  "ENG": ENG,
+  "SCT": SCT,
+  "WLS": WLS,
 };
