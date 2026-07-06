@@ -1,5 +1,5 @@
-import type { CountryFlag } from "../types";
-import {countryCodeToFlag} from "./countryCodeToFlag";
+import type { CountryFlag } from "../types.js";
+import {countryCodeToFlag} from "./countryCodeToFlag.js";
 
 /**
  * An object containing methods to retrieve country flag information.

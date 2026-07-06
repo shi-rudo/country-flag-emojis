@@ -1,4 +1,4 @@
-import { CountryFlag } from "../types";
+import { CountryFlag } from "../types.js";
 
 /**
  * Represents the country flag for Bonaire, Sint Eustatius and Saba.

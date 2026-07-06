@@ -1,7 +1,7 @@
-import {CountryFlag} from "../types";
-import {iso2CountryMap} from "../mapping/iso2CountryMap";
-import {CountryNotFoundError, InvalidInputError, InvalidLengthError} from "../errors/CountryCodeError";
-import {iso3CountryMap} from "../mapping/iso3CountryMap";
+import {CountryFlag} from "../types.js";
+import {iso2CountryMap} from "../mapping/iso2CountryMap.js";
+import {CountryNotFoundError, InvalidInputError, InvalidLengthError} from "../errors/CountryCodeError.js";
+import {iso3CountryMap} from "../mapping/iso3CountryMap.js";
 
 /**
  * Converts an ISO alpha-2 or alpha-3 country code to its corresponding CountryFlag object.
@@ -24,7 +24,7 @@ export function countryCodeToFlag(countryCode: string): CountryFlag {
     if (!countryFlag) {
         throw normalizedCode.length !== 2 && normalizedCode.length !== 3
             ? new InvalidLengthError(`Country code must be either 2 or 3 characters long. Received length: ${normalizedCode.length}`)
-            : new CountryNotFoundError(`Country not found for code: ${countryCode}`);
+            : new CountryNotFoundError(normalizedCode);
     }
 
     return countryFlag;
