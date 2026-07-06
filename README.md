@@ -1,5 +1,9 @@
 # Country Flag Emojis 🏳️
 
+[![npm version](https://img.shields.io/npm/v/country-flag-emojis.svg)](https://www.npmjs.com/package/country-flag-emojis)
+[![license](https://img.shields.io/npm/l/country-flag-emojis.svg)](./LICENSE)
+[![types](https://img.shields.io/npm/types/country-flag-emojis.svg)](https://www.npmjs.com/package/country-flag-emojis)
+
 ## Features
 
 🚩 Country flag emojis with metadata: Easily access flag emojis along with relevant metadata for each country, enhancing data clarity and presentation.
@@ -11,6 +15,8 @@
 📦 No runtime dependencies: This library has no external runtime dependencies, ensuring a lightweight footprint and faster load times in any JavaScript or TypeScript project.
 
 🔗 Easy integration: Compatible with any JavaScript or TypeScript setup, allowing seamless adoption without complex configurations.
+
+📐 Dual module format: Ships both ES Module and CommonJS builds with bundled type declarations, so `import` and `require` both work out of the box.
 
 ## Installation
 
@@ -96,6 +102,27 @@ Unicode are included and can be looked up the same way:
 These have no official ISO alpha-2/alpha-3 pairing, so the field that does not apply
 is left empty. `EU`/`UN`/`AC`/`TA`/`DG`/`CP` resolve via `byCountryCode` using their
 two-letter code; `ENG`/`SCT`/`WLS` resolve using their three-letter code.
+
+## Import paths
+
+Besides the default entry point, the package exposes several subpath exports so you can import only the part you need. Each works with both `import` and `require`.
+
+```typescript
+// Default: the lookup handler
+import CountryFlag from "country-flag-emojis";
+
+// Individual flag emojis (tree-shakable named exports)
+import { DE, JP, ES } from "country-flag-emojis/flags";
+
+// The lookup handler on its own
+import CountryFlag from "country-flag-emojis/lookup";
+
+// The CountryFlag type
+import type { CountryFlag } from "country-flag-emojis/types";
+
+// The error classes
+import { CountryNotFoundError } from "country-flag-emojis/errors";
+```
 
 ## Error Handling
 
