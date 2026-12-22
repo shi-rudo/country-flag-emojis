@@ -120,13 +120,14 @@ input, button, select, textarea { font-family: inherit; }
 ```
 
 - The call does nothing on systems that already show flags, and nothing on the server.
-- The font (about 417 KB) is part of the package. No CDN is used. With a bundler that splits
+- The font (Google's Noto flags, about 780 KB, about 1 MB as a JavaScript chunk) is part of the package. No CDN is used. With a bundler that splits
   dynamic imports, only visitors who need the font download it.
 - A Content Security Policy must allow `data:` in `font-src`. As an alternative, host the font
   yourself and use `enableFlagFont({ url: "/fonts/flags.woff2" })`.
 
-You do not have to credit anyone in your app. The sources of the flag art are listed in
-[THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).
+You do not have to credit anyone in your app. The font is
+[Noto Color Emoji](https://github.com/googlefonts/noto-emoji) under the SIL Open Font License 1.1,
+see [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).
 
 ## Import paths
 
