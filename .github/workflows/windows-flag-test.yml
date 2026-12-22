@@ -1,0 +1,21 @@
+name: Windows flag test (temporary)
+on:
+  push:
+    branches: [feat/flag-font]
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm install --no-save playwright@1
+      - run: node scripts/windows-flag-test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots/*.png
