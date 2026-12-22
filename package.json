@@ -47,7 +47,7 @@
     "typescript"
   ],
   "author": "shirudo",
-  "license": "(MIT AND CC-BY-4.0)",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/shi-rudo/country-flag-emojis.git"
@@ -64,7 +64,7 @@
   "description": "A TypeScript library providing country flag emojis with metadata.",
   "homepage": "https://github.com/shi-rudo/country-flag-emojis#readme",
   "devDependencies": {
-    "country-flag-emoji-polyfill": "0.1.10",
+    "flag-icons": "7.9.0",
     "typescript": "7.0.1-rc"
   }
 }

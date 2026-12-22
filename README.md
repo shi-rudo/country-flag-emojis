@@ -120,17 +120,13 @@ input, button, select, textarea { font-family: inherit; }
 ```
 
 - The call does nothing on systems that already show flags, and nothing on the server.
-- The font (about 78 KB) is part of the package. No CDN is used. With a bundler that splits
+- The font (about 417 KB) is part of the package. No CDN is used. With a bundler that splits
   dynamic imports, only visitors who need the font download it.
 - A Content Security Policy must allow `data:` in `font-src`. As an alternative, host the font
   yourself and use `enableFlagFont({ url: "/fonts/flags.woff2" })`.
 
-**Attribution is required.** The flag art is from [Twemoji](https://github.com/twitter/twemoji),
-licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). If you use this font,
-credit Twemoji on your website or in your app, for example:
-
-> Flag emojis by [Twemoji](https://github.com/twitter/twemoji),
-> [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+You do not have to credit anyone in your app. The sources of the flag art are listed in
+[THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).
 
 ## Import paths
 
