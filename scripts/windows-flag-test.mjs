@@ -16,13 +16,16 @@ mkdirSync("shots", { recursive: true });
 writeFileSync("shots/without.html", page(`s.textContent = "ohne Schrift";`));
 writeFileSync(
     "shots/with.html",
-    page(`${data}\n${code}\nconst used = await enableFlagFont(); await document.fonts.ready;
+    page(`${data}\n${code}\nconsole.log("start");
+const used = await enableFlagFont(); console.log("registered", used); await document.fonts.ready;
 s.textContent = "mit enableFlagFont(), registriert: " + used;`),
 );
 
 for (const channel of ["chrome", "msedge"]) {
     const browser = await chromium.launch({ channel });
     const tab = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+    tab.on("pageerror", (error) => console.log(channel, "PAGEERROR", String(error)));
+    tab.on("console", (message) => console.log(channel, "CONSOLE", message.text()));
     for (const name of ["without", "with"]) {
         await tab.goto(new URL(`../shots/${name}.html`, import.meta.url).href);
         await tab.waitForFunction(() => document.getElementById("s").textContent !== "");
