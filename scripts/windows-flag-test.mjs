@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 const flags = await import(new URL("../dist/esm/lib/flags/index.js", import.meta.url));
 const data = readFileSync("dist/esm/lib/font/fontData.js", "utf8").replace("export default fontData;", "");
 const code = readFileSync("dist/esm/lib/font/font.js", "utf8")
-    .replace('(await import("./fontData.js")).default', "fontData")
+    .replace('import("./fontData.js")', "Promise.resolve({ default: fontData })")
     .replace(/^export /gm, "");
 const list = Object.entries(flags).map(([name, flag]) => `<span>${flag.flag} ${name}</span>`).join("");
 const page = (script) => `<!doctype html><meta charset=utf-8>
