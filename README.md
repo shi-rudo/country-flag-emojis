@@ -103,6 +103,35 @@ These have no official ISO alpha-2/alpha-3 pairing, so the field that does not a
 is left empty. `EU`/`UN`/`AC`/`TA`/`DG`/`CP` resolve via `byCountryCode` using their
 two-letter code; `ENG`/`SCT`/`WLS` resolve using their three-letter code.
 
+## Flags on Windows
+
+Windows has no flag emojis in its emoji font. Chrome and Edge show two letters such as `DE` instead.
+This opt-in adds a font that contains the flags:
+
+```typescript
+import { enableFlagFont } from "country-flag-emojis/font";
+
+enableFlagFont();
+```
+
+```css
+body { font-family: "Country Flags", sans-serif; }
+input, button, select, textarea { font-family: inherit; }
+```
+
+- The call does nothing on systems that already show flags, and nothing on the server.
+- The font (about 78 KB) is part of the package. No CDN is used. With a bundler that splits
+  dynamic imports, only visitors who need the font download it.
+- A Content Security Policy must allow `data:` in `font-src`. As an alternative, host the font
+  yourself and use `enableFlagFont({ url: "/fonts/flags.woff2" })`.
+
+**Attribution is required.** The flag art is from [Twemoji](https://github.com/twitter/twemoji),
+licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). If you use this font,
+credit Twemoji on your website or in your app, for example:
+
+> Flag emojis by [Twemoji](https://github.com/twitter/twemoji),
+> [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 ## Import paths
 
 Besides the default entry point, the package exposes several subpath exports so you can import only the part you need. Each works with both `import` and `require`.
@@ -119,6 +148,9 @@ import CountryFlag from "country-flag-emojis/lookup";
 
 // The CountryFlag type
 import type { CountryFlag } from "country-flag-emojis/types";
+
+// Flag font for Windows (browser only)
+import { enableFlagFont } from "country-flag-emojis/font";
 
 // The error classes
 import { CountryNotFoundError } from "country-flag-emojis/errors";
