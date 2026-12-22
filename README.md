@@ -103,6 +103,32 @@ These have no official ISO alpha-2/alpha-3 pairing, so the field that does not a
 is left empty. `EU`/`UN`/`AC`/`TA`/`DG`/`CP` resolve via `byCountryCode` using their
 two-letter code; `ENG`/`SCT`/`WLS` resolve using their three-letter code.
 
+## Flags on Windows
+
+Windows has no flag emojis in its emoji font. Chrome and Edge show two letters such as `DE` instead.
+This opt-in adds a font that contains the flags:
+
+```typescript
+import { enableFlagFont } from "country-flag-emojis/font";
+
+enableFlagFont();
+```
+
+```css
+body { font-family: "Country Flags", sans-serif; }
+input, button, select, textarea { font-family: inherit; }
+```
+
+- The call does nothing on systems that already show flags, and nothing on the server.
+- The font (Google's Noto flags, about 780 KB, about 1 MB as a JavaScript chunk) is part of the package. No CDN is used. With a bundler that splits
+  dynamic imports, only visitors who need the font download it.
+- A Content Security Policy must allow `data:` in `font-src`. As an alternative, host the font
+  yourself and use `enableFlagFont({ url: "/fonts/flags.woff2" })`.
+
+You do not have to credit anyone in your app. The font is
+[Noto Color Emoji](https://github.com/googlefonts/noto-emoji) under the SIL Open Font License 1.1,
+see [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).
+
 ## Import paths
 
 Besides the default entry point, the package exposes several subpath exports so you can import only the part you need. Each works with both `import` and `require`.
@@ -119,6 +145,9 @@ import CountryFlag from "country-flag-emojis/lookup";
 
 // The CountryFlag type
 import type { CountryFlag } from "country-flag-emojis/types";
+
+// Flag font for Windows (browser only)
+import { enableFlagFont } from "country-flag-emojis/font";
 
 // The error classes
 import { CountryNotFoundError } from "country-flag-emojis/errors";
